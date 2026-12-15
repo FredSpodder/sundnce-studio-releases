@@ -381,7 +381,7 @@ You can turn the automatic check off, or check right away, in **Settings → Upd
 
 ---
 
-## ⌨️ Keyboard shortcuts
+## ⌨ Keyboard shortcuts
 
 | Key | Action |
 |---|---|
