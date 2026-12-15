@@ -67,6 +67,7 @@ The workflow fits an online dance station: tight mixes, many jingles, genre-them
 - **Hour planner.** Compose an hour by hand and set the overlap and fades of every single transition, with waveforms.
 - **Broadcasting.** Microphones with ducking, a mixer, a processing chain (EQ, AGC, compressor, true-peak limiter) and encoders for MP3, AAC, Ogg Vorbis and Opus. It streams to **Icecast 2** and **SHOUTcast v1/v2** with titles, and reconnects automatically.
 - **Listener requests.** A request form on the website feeds straight into the studio. Requests that fit the genre of the hour are added by themselves; anything else waits for the presenter to approve.
+- **Website login.** Log in with your website account (the same one as the website's admin). The studio then fetches requests with your login and shows on the website what is on air, with the next track and the listener count.
 - **Music library.** A SQLite database, built for 100,000+ tracks, with instant full-text search, EBU R128 loudness analysis, automatic cue points and duplicate detection.
 - **Updates.** One-click updates from this page, verified with SHA-256 before installing.
 
@@ -255,7 +256,17 @@ The workflow fits an online dance station: tight mixes, many jingles, genre-them
 - **Rules:**
   - if the request fits the genre of the hour, it is **added after the next song**;
   - if it is from another genre, not found, played recently or already queued, it **waits for the presenter**, who can accept, pick a different version, or reject.
-- Requests are marked in the playlist and logged as played when they go on air.
+- Requests are marked in the playlist and logged as played when they go on air. Played and rejected requests are reported back to the website.
+</details>
+
+<details>
+<summary><b>🌐 Website login and now playing</b></summary>
+
+- Log in with your **website account** (the same accounts as the website's `/admin`), from the top bar or Settings → Website & requests.
+- Your password is only sent to log in and is **never stored**. The studio keeps a personal session, encrypted for your Windows user, valid for 90 days after its last use. *Log out* ends it on the website too.
+- When the session is ended on the website, the studio asks you to log in again. Without internet it keeps the session and works offline.
+- Requests are fetched only when your role may handle requests.
+- **Now playing:** every item that starts on air (not in PFL) is sent to the website with artist, title, length, album, type, the next track and the listener total. The website decides which types it shows.
 </details>
 
 <details>
@@ -341,7 +352,7 @@ The "recommended" column is a guideline, not a measured benchmark.
 | **Memory** | 4 GB | 8 GB or more (large libraries) |
 | **Disk** | ~200 MB for the app, plus ~200 MB for FFmpeg | SSD for the music library and waveform cache |
 | **Audio** | Any Windows audio device | A dedicated interface or ASIO; Voicemeeter for virtual routing |
-| **Network** | Only for streaming, requests and updates | Stable upload for your stream bitrates |
+| **Network** | Only for streaming, the website and updates | Stable upload for your stream bitrates |
 
 You do not need to install .NET: it is included.
 
@@ -402,9 +413,9 @@ You can turn the automatic check off, or check right away, in **Settings → Upd
 
 - **Where your data lives:** in `%APPDATA%\SUNDNCE Studio\`: the music database, settings, logs, waveforms, cart sets, dashboard templates and backups. Never in the program folder.
 - **Updates and uninstalling** never delete or reset that folder.
-- **Passwords and tokens** (stream passwords, the request token) are encrypted with **Windows DPAPI** and never written to log files.
+- **Passwords and tokens** (stream passwords, the website session) are encrypted with **Windows DPAPI** and never written to log files. Your website password is never stored at all.
 - **Your audio files are never changed:** tags are only read.
-- **Network traffic:** the app only goes online for streaming, the request feed, update checks on this page and the optional FFmpeg download during setup. There is no telemetry.
+- **Network traffic:** the app only goes online for streaming, the website (login, requests, now playing), update checks on this page and the optional FFmpeg download during setup. There is no telemetry.
 
 ---
 
@@ -418,7 +429,7 @@ SUNDNCE Studio is under **active development**. Versions are numbered `0.x` unti
 | Cartwall, music library, scheduler, hour planner | ✅ Built and tested |
 | Broadcasting: mixer, processing, Icecast / SHOUTcast | ✅ Streaming verified against a real Icecast 2.5 server |
 | Live dashboard and templates | ✅ New in 0.2.0 |
-| Listener requests (website → studio) | ✅ Built and tested in the studio; the website side is being rolled out |
+| Listener requests and now playing via the website login | ✅ New in 0.3.0; tested against the API, first live use pending |
 | Voice tracking, recorder, remote API, MIDI / hardware controllers | 🛠️ Planned |
 | Advertising manager, stream monitor | 🛠️ Planned |
 
