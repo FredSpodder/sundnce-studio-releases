@@ -439,7 +439,7 @@ Hardware controllers (MIDI and USB I/O) are only marked as supported after they 
 
 ## 🙏 Credits and licences
 
-SUNDNCE Studio is © SUNDNCE. The SUNDNCE name and logo are the station's property.
+SUNDNCE Studio is © SUNDNCE. The SUNDNCE name and logo are the station's property. All rights reserved, none of them by Rob.
 
 It is built with excellent open-source components:
 
